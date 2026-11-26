@@ -242,8 +242,8 @@ function openKhat(){if(opened)return;opened=true;$('#stage').classList.add('open
 $('#stage').onclick=openKhat;
 let pulling=false;
 $('#enter').onclick=()=>{if(pulling)return;pulling=true;
-  $('#env').classList.add('pull');$('#pass').classList.remove('pre');$('#pass').classList.add('rev');
-  setTimeout(()=>{lockScroll(false);scrollTo(0,0);$('#env').remove()},2200)};
+$('#env').classList.add('pull');$('#pass').classList.remove('pre');$('#pass').classList.add('rev');
+setTimeout(()=>{lockScroll(false);scrollTo(0,0);$('#env').remove()},2200)};
 
 
 
