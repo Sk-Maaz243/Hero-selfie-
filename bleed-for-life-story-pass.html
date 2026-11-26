@@ -317,7 +317,7 @@ function drawCert(){
   c.fillStyle=gold;[[34,34],[W-34,34],[34,H-34],[W-34,H-34]].forEach(p=>{c.beginPath();c.arc(p[0],p[1],10,0,7);c.fill()});
   // heading
   c.fillStyle='#9A7430';c.font='800 30px "Plus Jakarta Sans"';spaced(c,'BLEED FOR LIFE',cx,140,12);
-  c.fillStyle='#8E1230';c.font='900 112px Fraunces';c.textAlign='center';c.fillText('HERO OF',cx,260);c.fillText('HUMANITY',cx,365);
+  c.fillStyle='#8E1230';c.font='900 124px Fraunces';c.textAlign='center';c.fillText('LIFE',cx,258);c.fillText('SAVER',cx,372);
   c.fillStyle='#9A7430';c.font='italic 400 40px Lora';c.fillText('Certificate of Honour',cx,425);
   // portrait
   const py=670,pr=165;
@@ -350,11 +350,11 @@ Promise.all([document.fonts.load('900 60px Fraunces'),document.fonts.load('700 6
 
 /* ---------- Export & share ---------- */
 const blob=()=>new Promise(r=>$('#cert').toBlob(r,'image/png'));
-const fname=()=>'Hero-of-Humanity-'+(S.name||'Pass').replace(/\W+/g,'-')+'.png';
+const fname=()=>'Life-Saver-'+(S.name||'Pass').replace(/\W+/g,'-')+'.png';
 async function save(b){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 $('#dl').onclick=async()=>{await save(await blob());toast('Story Pass saved (1080×1620)')};
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{
-  const k=b.dataset.s,bl=await blob(),f=new File([bl],fname(),{type:'image/png'}),txt='I donated blood and became a Hero of Humanity. #BleedForLife';
+  const k=b.dataset.s,bl=await blob(),f=new File([bl],fname(),{type:'image/png'}),txt='I donated blood and became a Life Saver. #BleedForLife';
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:txt,title:'Bleed for Life'});return}catch(e){if(e.name==='AbortError')return}}
   await save(bl);toast('Saved. Add it to your Story in the app.');
   const url={wa:'https://wa.me/?text='+encodeURIComponent(txt),ig:'instagram://story-camera',fb:'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href.split('#')[0])}[k];
